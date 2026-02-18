@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KANU.ai V3 — Architecture & Implémentation</title>
+  <meta name="description" content="Architecture technique, API, roadmap, budget et exigences non-fonctionnelles KANU.ai V3." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/v3.css" />
+</head>
+<body>
+  <header class="site-header" data-open="false">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="KANU V3 accueil">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-copy"><strong>KANU.ai V3</strong><span>Build & Scale</span></span>
+      </a>
+      <button class="menu-toggle" data-menu-toggle aria-expanded="false" aria-label="Ouvrir le menu">Menu</button>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="index.html">Overview</a>
+        <a href="programme.html">Programme</a>
+        <a href="ia-platform.html">IA Platform</a>
+        <a href="implementation.html" aria-current="page">Implementation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="assets/pattern.svg" class="shape shape-a" alt="" />
+      <div class="container hero-grid">
+        <article data-reveal>
+          <span class="badge">Architecture cible</span>
+          <h1>Plan d'implémentation en 5 phases sur 9 mois, avec cibles perf et sécurité explicites.</h1>
+          <p>
+            Stack cloud-native orientée microservices, API versionnées, IA multi-services, et observabilité full-stack.
+            Cette page condense les chapitres architecture, data model, API, roadmap, budget et NFR.
+          </p>
+        </article>
+
+        <aside class="panel" data-reveal>
+          <h3>Contraintes critiques</h3>
+          <ul>
+            <li>API P95 < 200ms.</li>
+            <li>FCP frontend < 2s.</li>
+            <li>Chat IA first token < 3s.</li>
+            <li>Disponibilité cible 99,5%.</li>
+            <li>WCAG 2.1 AA + mobile-first.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="badge">Stack Technique</span>
+            <h2>Frontend, backend, data, IA, DevOps</h2>
+          </div>
+          <p>Technologies issues de la section 3.1 du cahier des charges.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card" data-reveal>
+            <h3>Présentation</h3>
+            <ul>
+              <li>Next.js 15 + React 19 (web)</li>
+              <li>React Native + Expo (mobile)</li>
+              <li>Tailwind + Radix UI + shadcn/ui</li>
+              <li>Zustand + TanStack Query</li>
+              <li>Socket.io client, PWA Workbox, i18n</li>
+            </ul>
+          </article>
+          <article class="card" data-reveal>
+            <h3>API & Services</h3>
+            <ul>
+              <li>Kong / AWS API Gateway</li>
+              <li>Node.js 22 Fastify + TypeScript</li>
+              <li>Python FastAPI pour services IA</li>
+              <li>Keycloak/Auth.js (OAuth2, OIDC, RBAC)</li>
+              <li>BullMQ + EventBridge, Socket.io server</li>
+            </ul>
+          </article>
+          <article class="card" data-reveal>
+            <h3>Données</h3>
+            <ul>
+              <li>PostgreSQL 16 (core relationnel)</li>
+              <li>MongoDB 7 (contenus et historiques)</li>
+              <li>Pinecone / pgvector (RAG)</li>
+              <li>Redis 7 (cache, sessions, queue)</li>
+              <li>S3/MinIO + Meilisearch</li>
+            </ul>
+          </article>
+          <article class="card" data-reveal>
+            <h3>IA & Infra</h3>
+            <ul>
+              <li>Claude 4 Sonnet + fallback GPT-4o</li>
+              <li>LangChain / LangGraph / LlamaIndex</li>
+              <li>LoRA sur Mistral 7B (spécialisation)</li>
+              <li>AWS ECS/Kubernetes + Docker</li>
+              <li>GitHub Actions + ArgoCD + Grafana stack</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <article class="card" data-reveal>
+          <span class="tag">API v1</span>
+          <h3>Endpoints clés</h3>
+          <pre class="code-block">POST /api/v1/auth/login
+GET  /api/v1/programs
+GET  /api/v1/modules/:id/lessons
+POST /api/v1/deliverables
+PUT  /api/v1/deliverables/:id/submit
+POST /api/v1/ai/chat
+POST /api/v1/ai/studio/start
+POST /api/v1/ai/studio/:sessionId/export
+GET  /api/v1/analytics/dashboard
+GET  /api/v1/analytics/impact
+WS   /ws/chat
+WS   /ws/notifications</pre>
+        </article>
+
+        <article class="card" data-reveal>
+          <span class="tag">Sécurité & conformité</span>
+          <h3>Cadre minimum</h3>
+          <ul>
+            <li>OAuth2/OIDC via Keycloak, RBAC 8 rôles.</li>
+            <li>MFA obligatoire pour admins et partenaires.</li>
+            <li>JWT rotation: access 15 min, refresh 7 jours.</li>
+            <li>Chiffrement AES-256 at-rest, TLS 1.3 in-transit.</li>
+            <li>Rétention 3 ans après fin de programme, anonymisation bailleurs.</li>
+            <li>OWASP Top 10 + scans Snyk/Trivy + pen-test annuel.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="badge">Roadmap</span>
+            <h2>Phasage d'implémentation</h2>
+          </div>
+          <p>Plan en phases avec livrables clés: setup -> MVP -> IA -> Studio -> Analytics.</p>
+        </div>
+        <div id="phaseTimeline" class="timeline" data-reveal></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <article class="card" data-reveal>
+          <span class="tag">Budget mensuel estimatif</span>
+          <h3>Ordre de grandeur infra + IA</h3>
+          <div class="table-wrap">
+            <table id="budgetTable"></table>
+          </div>
+          <p class="note">Total estimé dans le cahier des charges: <strong>2 470 - 6 350 USD / mois</strong>.</p>
+        </article>
+
+        <article class="card" data-reveal>
+          <span class="tag">Exigences non-fonctionnelles</span>
+          <h3>Perf, dispo, accessibilité, observabilité</h3>
+          <ul id="nfrList"></ul>
+          <h4>Cible moyen terme (V3 — 12 mois post-lancement)</h4>
+          <ul>
+            <li>Multi-programme et multi-pays.</li>
+            <li>Marketplace mentors avec matching avancé IA.</li>
+            <li>Module financement (crowdfunding/investisseurs).</li>
+            <li>Analytique prédictive (succès / risque d'abandon).</li>
+            <li>A/B testing pédagogique.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>KANU.ai V3 — Architecture & implémentation.</p>
+      <small>© <span data-year></span> Impact Dev Studio · DigiFemmes Côte d'Ivoire</small>
+    </div>
+  </footer>
+
+  <script src="assets/v3-data.js"></script>
+  <script src="assets/v3.js"></script>
+</body>
+</html>

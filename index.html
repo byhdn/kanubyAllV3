@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KANU.ai V3 — Dossier Produit Final</title>
+  <meta name="description" content="V3 finale KANU.ai alignée au cahier des charges complet et au playbook DigiFemmes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/v3.css" />
+</head>
+<body>
+  <header class="site-header" data-open="false">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="KANU V3 accueil">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-copy">
+          <strong>KANU.ai V3</strong>
+          <span>Final Project Scope</span>
+        </span>
+      </a>
+      <button class="menu-toggle" data-menu-toggle aria-expanded="false" aria-label="Ouvrir le menu">Menu</button>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="programme.html">Programme</a>
+        <a href="ia-platform.html">IA Platform</a>
+        <a href="implementation.html">Implementation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="assets/pattern.svg" class="shape shape-a" alt="" />
+      <div class="container hero-grid">
+        <article data-reveal>
+          <span class="badge">Version V3 finale</span>
+          <h1>KANU.ai devient un produit pilotable de bout en bout, aligné au cahier des charges réel.</h1>
+          <p>
+            Cette V3 est construite à partir des sources de vérité projet: <code>KANU_ai_Cahier_des_Charges_Complet.docx</code>
+            et <code>Playbook DF Entrepreneures v3.xlsx</code>. Elle formalise la portée fonctionnelle, l'architecture,
+            la machine IA, la roadmap d'implémentation et les contraintes non-fonctionnelles.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="programme.html">Voir le parcours 26 semaines</a>
+            <a class="btn btn-secondary" href="implementation.html">Voir la roadmap 9 mois</a>
+          </div>
+        </article>
+
+        <aside class="panel" data-reveal>
+          <img src="assets/logo-kanu-official.png" alt="Logo officiel KANU" class="logo-hero" />
+          <div class="grid-2" style="margin-top: 0.8rem;">
+            <div class="kpi">
+              <strong>26</strong>
+              <span class="meta">semaines de programme</span>
+            </div>
+            <div class="kpi">
+              <strong>12</strong>
+              <span class="meta">modules / bootcamps / sprints</span>
+            </div>
+            <div class="kpi">
+              <strong>14</strong>
+              <span class="meta">agents IA studio spécialisés</span>
+            </div>
+            <div class="kpi">
+              <strong id="kpiStart">2026-03-02</strong>
+              <span class="meta">date de départ planifiée</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="badge">Objectifs stratégiques</span>
+            <h2>Ce que la plateforme doit absolument livrer</h2>
+          </div>
+          <p>Les priorités ci-dessous sont reprises du chapitre 1.1 et servent de cadre d'arbitrage produit/tech.</p>
+        </div>
+        <article class="panel" data-reveal>
+          <ul id="objectiveList"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="badge">Périmètre</span>
+            <h2>Backbone fonctionnel priorisé</h2>
+          </div>
+          <p>P0 pour le MVP, P1 pour V1.1, P2 pour les fonctions d'analytics étendues.</p>
+        </div>
+        <div class="table-wrap" data-reveal>
+          <table id="perimeterTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="badge">Rôles</span>
+            <h2>8 profils de gouvernance opérationnelle</h2>
+          </div>
+          <p>Le modèle RBAC couvre Super Admin, PM, Formateur, Coach, Mentor/EIR, Bénéficiaire, Partenaire, Bailleur.</p>
+        </div>
+        <div id="roleCards" class="grid-4" data-reveal></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-3">
+        <article class="card" data-reveal>
+          <span class="tag">Programme</span>
+          <h3>Expérience apprenante complète</h3>
+          <p>Roadmap 26 semaines, modules, bootcamps, sprints, portfolio de 22 livrables.</p>
+          <a class="btn btn-secondary" href="programme.html">Ouvrir</a>
+        </article>
+        <article class="card" data-reveal>
+          <span class="tag">IA</span>
+          <h3>Navigation + Chat RAG + Studio Agentic</h3>
+          <p>Approche multi-couches interconnectées avec guardrails, scoring et workflow d'itération.</p>
+          <a class="btn btn-secondary" href="ia-platform.html">Ouvrir</a>
+        </article>
+        <article class="card" data-reveal>
+          <span class="tag">Build</span>
+          <h3>Architecture et plan d'exécution</h3>
+          <p>Stack cible, API, sécurité, budget, planning en phases et exigences de performance.</p>
+          <a class="btn btn-secondary" href="implementation.html">Ouvrir</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>KANU.ai V3 — Dossier final aligné sources projet.</p>
+      <small>© <span data-year></span> Impact Dev Studio · DigiFemmes Côte d'Ivoire</small>
+    </div>
+  </footer>
+
+  <script src="assets/v3-data.js"></script>
+  <script src="assets/v3.js"></script>
+</body>
+</html>

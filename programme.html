@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KANU.ai V3 — Programme 26 Semaines</title>
+  <meta name="description" content="Parcours DigiFemmes 26 semaines: modules, sprints, livrables et cérémonies." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/v3.css" />
+</head>
+<body>
+  <header class="site-header" data-open="false">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="KANU V3 accueil">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-copy"><strong>KANU.ai V3</strong><span>Programme Delivery</span></span>
+      </a>
+      <button class="menu-toggle" data-menu-toggle aria-expanded="false" aria-label="Ouvrir le menu">Menu</button>
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="index.html">Overview</a>
+        <a href="programme.html" aria-current="page">Programme</a>
+        <a href="ia-platform.html">IA Platform</a>
+        <a href="implementation.html">Implementation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="assets/pattern.svg" class="shape shape-a" alt="" />
+      <div class="container hero-grid">
+        <article data-reveal>
+          <span class="badge">Playbook opérationnel</span>
+          <h1>Parcours DigiFemmes Entrepreneures: 12 modules, 12 bootcamps, 12 sprints.</h1>
+          <p>
+            Le planning source démarre le <strong>2 mars 2026</strong> (Week 0) et couvre un flux continu
+            apprentissage-théorie-pratique-soumission. L'objectif est d'industrialiser la progression jusqu'au pitch
+            final et business plan.
+          </p>
+          <div class="chips">
+            <span class="chip">Week 0 -> Week 26</span>
+            <span class="chip">Search & Testing</span>
+            <span class="chip">Strategyzer VPC/BMC</span>
+            <span class="chip">Sprint loops 1-12</span>
+          </div>
+        </article>
+
+        <aside class="panel" data-reveal>
+          <h3>Cadence hebdomadaire de référence</h3>
+          <div class="timeline">
+            <div class="timeline-item"><div class="timeline-index">L</div><div class="card"><strong>Planning</strong><p>Lancement du cycle hebdo + priorités.</p></div></div>
+            <div class="timeline-item"><div class="timeline-index">M</div><div class="card"><strong>Standup</strong><p>Suivi court, blocages, actions.</p></div></div>
+            <div class="timeline-item"><div class="timeline-index">M</div><div class="card"><strong>Learning</strong><p>Session mentor/EIR et apprentissage pair-à-pair.</p></div></div>
+            <div class="timeline-item"><div class="timeline-index">V</div><div class="card"><strong>Retro</strong><p>Feedback, amélioration continue, préparation sprint suivant.</p></div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="badge">Modules en ligne</span>
+            <h2>Les 12 modules pédagogiques du parcours</h2>
+          </div>
+          <p>Chaque module est relié à un bootcamp et à un sprint terrain avec livrables.</p>
+        </div>
+        <div id="moduleCards" class="grid-3" data-reveal></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="badge">Portfolio livrables</span>
+            <h2>Usine à 22 livrables structurés</h2>
+          </div>
+          <p>Formats cibles: PPTX, DOCX, XLSX. Chaque livrable est lié à un template et un moment du programme.</p>
+        </div>
+        <div class="table-wrap" data-reveal>
+          <table id="deliverablesTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <article class="card" data-reveal>
+          <span class="tag">Bootcamp format</span>
+          <h3>Structure standard 1 à 1,5 jours</h3>
+          <ul>
+            <li>Théorie: 30-60 min</li>
+            <li>Application guidée: 60-90 min</li>
+            <li>Discussion et feedback de groupe: 45-60 min</li>
+            <li>Wrap-up et préparation sprint: 15-30 min</li>
+          </ul>
+        </article>
+
+        <article class="card" data-reveal>
+          <span class="tag">Sprints terrain</span>
+          <h3>Boucles d'expérimentation</h3>
+          <ul>
+            <li>Briefing: objectif + méthodologie + attendu.</li>
+            <li>Cérémonies intégrées: planning, standup, learning, retro.</li>
+            <li>Template pré-rempli de rapport d'expérimentation.</li>
+            <li>Workflow de validation Coach -> Formateur -> PM.</li>
+          </ul>
+          <p class="note">La graduation est planifiée après le Sprint 12 et la finalisation du pitch deck.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>KANU.ai V3 — Programme & livrables.</p>
+      <small>© <span data-year></span> Impact Dev Studio · DigiFemmes Côte d'Ivoire</small>
+    </div>
+  </footer>
+
+  <script src="assets/v3-data.js"></script>
+  <script src="assets/v3.js"></script>
+</body>
+</html>
